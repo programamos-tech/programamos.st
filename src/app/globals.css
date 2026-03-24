@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --background: 255 255 255;
+  --foreground: 15 23 42;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --ov-pink: #ff7f50;
+  --ov-pink-hover: #e86f40;
+  --ov-pink-muted: #ffa07a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 22 22 28;
+    --foreground: 226 232 240;
+  }
+}
+
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --font-sans: var(--font-inter);
+  --font-logo: var(--font-young-serif);
+  --color-ov-pink: var(--ov-pink);
+  --color-ov-pink-hover: var(--ov-pink-hover);
+  --color-ov-pink-muted: var(--ov-pink-muted);
+}
+
+@layer utilities {
+  .bg-ov-pink {
+    background-color: var(--ov-pink) !important;
+  }
+  .hover\:bg-ov-pink-hover:hover {
+    background-color: var(--ov-pink-hover) !important;
+  }
+  .text-ov-pink {
+    color: var(--ov-pink) !important;
+  }
+  .hover\:text-ov-pink-hover:hover {
+    color: var(--ov-pink-hover) !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.bg-platform-dark {
+  background-color: rgb(26 26 34);
+}
+
+.bg-platform-dark\/85 {
+  background-color: rgb(26 26 34 / 0.85);
+}
+
+/* VHS / retro — capas sobre el hero (imagen + overlays) */
+.vhs-hero-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vhs-hero-root img {
+  filter: contrast(1.22) saturate(1.55) brightness(1.06) hue-rotate(-5deg)
+    drop-shadow(2px 0 0 rgba(255, 50, 120, 0.32))
+    drop-shadow(-2px 0 0 rgba(0, 210, 255, 0.26));
+}
+
+.vhs-hero-chromatic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    92deg,
+    rgba(255, 0, 100, 0.11) 0%,
+    transparent 38%,
+    transparent 62%,
+    rgba(0, 255, 240, 0.1) 100%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.vhs-hero-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0 1px,
+    rgba(0, 0, 0, 0.14) 1px 2px
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.vhs-hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(20, 0, 40, 0.25);
+  pointer-events: none;
+}
+
+.vhs-hero-noise {
+  position: absolute;
+  inset: -20%;
+  z-index: 4;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  animation: vhs-grain 0.45s steps(4) infinite;
+}
+
+@keyframes vhs-grain {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.09;
+  }
+  25% {
+    transform: translate(-0.8%, 0.6%);
+    opacity: 0.13;
+  }
+  50% {
+    transform: translate(0.6%, -0.4%);
+    opacity: 0.1;
+  }
+  75% {
+    transform: translate(-0.4%, -0.7%);
+    opacity: 0.12;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.09;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhs-hero-noise {
+    animation: none;
+    opacity: 0.1;
+  }
 }
