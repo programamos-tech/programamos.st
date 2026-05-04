@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Young_Serif } from "next/font/google";
+import { Inter, Kalam, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,16 +8,41 @@ const inter = Inter({
   display: "swap",
 });
 
-const youngSerif = Young_Serif({
-  variable: "--font-young-serif",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  weight: "400",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600"],
+});
+
+/** Tipografía “marcador / pizarra” para el mapa de proceso */
+const kalam = Kalam({
+  variable: "--font-kalam",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "programamos | Estudio de desarrollo de software",
+  title: {
+    default:
+      "Programamos · Estudio de diseño y desarrollo de software a la medida",
+    template: "%s · Programamos",
+  },
   description:
-    "Estudio de desarrollo de software. Creamos productos digitales a medida.",
+    "Diseñamos y construimos productos digitales: sitios web, plataformas, tiendas en línea y sistemas de gestión. Base en Colombia; proyecto remoto para equipos en cualquier lugar.",
+  icons: {
+    icon: [{ url: "/brain.png", type: "image/png", sizes: "any" }],
+    apple: "/brain.png",
+    shortcut: "/brain.png",
+  },
+  themeColor: "#131413",
 };
 
 export default function RootLayout({
@@ -28,9 +53,11 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${youngSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${outfit.variable} ${plusJakarta.variable} ${kalam.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-slate-900">
+        {children}
+      </body>
     </html>
   );
 }

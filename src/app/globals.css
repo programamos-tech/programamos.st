@@ -1,149 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap");
+
 @import "tailwindcss";
 
 :root {
-  --background: 255 255 255;
-  --foreground: 15 23 42;
+  --background: 250 249 252; /* #faf9fc */
+  --foreground: 15 23 42; /* slate-900 */
 
-  --ov-pink: #ff7f50;
-  --ov-pink-hover: #e86f40;
-  --ov-pink-muted: #ffa07a;
-}
+  /*
+   * Logo prgrmms — colores principales (gris claro, coral, amarillo, violeta)
+   * sobre fondo oscuro; morado profundo para superficies UI.
+   */
+  --programamos-purple: #230f48;
+  --programamos-bg: #faf9fc;
+  --programamos-surface: #ffffff;
+  /* g — coral / rojo-naranja vibrante */
+  --programamos-accent: #ff5f57;
+  --programamos-accent-hover: #e84840;
+  /* m — amarillo brillante */
+  --programamos-yellow: #fde047;
+  --programamos-yellow-hover: #facc15;
+  /* s — violeta vibrante */
+  --programamos-violet: #a855f7;
+  /* Letras grises del logo + neutro para bloques secundarios */
+  --programamos-logo-gray: #d4d4d8;
+  --programamos-muted: #64748b;
+  /* Compat: nombres viejos apuntan a la paleta logo */
+  --programamos-rose: var(--programamos-accent);
+  --programamos-mint: var(--programamos-yellow);
+  --programamos-blue-gray: var(--programamos-muted);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: 22 22 28;
-    --foreground: 226 232 240;
-  }
+  /* Hero: tintas fijas (texto claro alineado al gris del logo) */
+  --hero-black: #131413;
+  --hero-white: #d4d4d8;
 }
 
 @theme inline {
   --color-background: rgb(var(--background));
   --color-foreground: rgb(var(--foreground));
   --font-sans: var(--font-inter);
-  --font-logo: var(--font-young-serif);
-  --color-ov-pink: var(--ov-pink);
-  --color-ov-pink-hover: var(--ov-pink-hover);
-  --color-ov-pink-muted: var(--ov-pink-muted);
-}
-
-@layer utilities {
-  .bg-ov-pink {
-    background-color: var(--ov-pink) !important;
-  }
-  .hover\:bg-ov-pink-hover:hover {
-    background-color: var(--ov-pink-hover) !important;
-  }
-  .text-ov-pink {
-    color: var(--ov-pink) !important;
-  }
-  .hover\:text-ov-pink-hover:hover {
-    color: var(--ov-pink-hover) !important;
-  }
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+  --color-programamos: var(--programamos-purple);
+  --color-programamos-purple: var(--programamos-purple);
+  --color-programamos-accent: var(--programamos-accent);
+  --color-programamos-violet: var(--programamos-violet);
+  --color-programamos-yellow: var(--programamos-yellow);
+  --color-programamos-logo-gray: var(--programamos-logo-gray);
+  --color-programamos-muted: var(--programamos-muted);
+  --color-programamos-rose: var(--programamos-rose);
+  --color-programamos-blue-gray: var(--programamos-blue-gray);
+  --color-programamos-mint: var(--programamos-mint);
+  --color-hero-black: var(--hero-black);
+  --color-hero-white: var(--hero-white);
 }
 
 body {
-  background-color: rgb(var(--background));
+  background-color: #ffffff;
   color: rgb(var(--foreground));
   font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
     "SF Pro Text", sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+
+.font-display {
+  font-family: var(--font-outfit), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Wordmark hero — Stack Sans Notch (Google Fonts) */
+.font-hero-logo {
+  font-family: "Stack Sans Notch", var(--font-outfit), var(--font-inter),
+    system-ui, sans-serif;
+}
+
+/* Navegación: Plus Jakarta — limpia, moderna, minimal */
+.font-nav {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Mapa de proceso — texto tipo marcador en pizarra */
+.font-board-marker {
+  font-family: var(--font-kalam), var(--font-inter), cursive, system-ui,
+    sans-serif;
 }
 
 .bg-platform-dark {
-  background-color: rgb(26 26 34);
+  background-color: var(--programamos-purple);
 }
 
 .bg-platform-dark\/85 {
-  background-color: rgb(26 26 34 / 0.85);
-}
-
-/* VHS / retro — capas sobre el hero (imagen + overlays) */
-.vhs-hero-root {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.vhs-hero-root img {
-  filter: contrast(1.22) saturate(1.55) brightness(1.06) hue-rotate(-5deg)
-    drop-shadow(2px 0 0 rgba(255, 50, 120, 0.32))
-    drop-shadow(-2px 0 0 rgba(0, 210, 255, 0.26));
-}
-
-.vhs-hero-chromatic {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    92deg,
-    rgba(255, 0, 100, 0.11) 0%,
-    transparent 38%,
-    transparent 62%,
-    rgba(0, 255, 240, 0.1) 100%
+  background-color: color-mix(
+    in srgb,
+    var(--programamos-purple) 85%,
+    transparent
   );
-  mix-blend-mode: soft-light;
-  pointer-events: none;
 }
 
-.vhs-hero-scanlines {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0 1px,
-    rgba(0, 0, 0, 0.14) 1px 2px
-  );
-  mix-blend-mode: multiply;
-  pointer-events: none;
+@keyframes clients-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.vhs-hero-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5),
-    inset 0 0 40px rgba(20, 0, 40, 0.25);
-  pointer-events: none;
-}
-
-.vhs-hero-noise {
-  position: absolute;
-  inset: -20%;
-  z-index: 4;
-  opacity: 0.11;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  animation: vhs-grain 0.45s steps(4) infinite;
-}
-
-@keyframes vhs-grain {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0.09;
-  }
-  25% {
-    transform: translate(-0.8%, 0.6%);
-    opacity: 0.13;
-  }
-  50% {
-    transform: translate(0.6%, -0.4%);
-    opacity: 0.1;
-  }
-  75% {
-    transform: translate(-0.4%, -0.7%);
-    opacity: 0.12;
-  }
-  100% {
-    transform: translate(0, 0);
-    opacity: 0.09;
-  }
+.animate-clients-marquee {
+  animation: clients-marquee 60s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vhs-hero-noise {
+  .animate-clients-marquee {
     animation: none;
-    opacity: 0.1;
+  }
+}
+
+/* Scroll reveal — entradas al intersectar viewport */
+.scroll-reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 1.15rem, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-up.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.scroll-reveal-fade {
+  opacity: 0;
+  transition: opacity 0.55s ease-out;
+  will-change: opacity;
+}
+
+.scroll-reveal-fade.scroll-reveal-visible {
+  opacity: 1;
+}
+
+.scroll-reveal-scale {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 0.58s ease-out,
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-scale.scroll-reveal-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-up,
+  .scroll-reveal-fade,
+  .scroll-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
   }
 }
