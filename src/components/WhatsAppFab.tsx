@@ -29,10 +29,10 @@ export default function WhatsAppFab() {
 
       <span className="relative z-[1] flex h-14 w-14 shrink-0 overflow-hidden rounded-full bg-hero-black shadow-[0_12px_40px_-8px_rgba(19,20,19,0.65)] transition-[transform,box-shadow] duration-200 group-hover:scale-[1.05] group-hover:shadow-[0_16px_48px_-8px_rgba(19,20,19,0.75)] group-active:scale-[0.98]">
         <Image
-          src="/111.png"
+          src="/brain.png"
           alt=""
           fill
-          className="object-cover"
+          className="-scale-x-100 object-cover"
           sizes="56px"
         />
       </span>

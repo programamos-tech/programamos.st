@@ -74,7 +74,7 @@ export default function Navbar() {
         <Link
           href="/"
           aria-label="Programamos, inicio"
-          className="font-hero-logo relative z-10 inline-flex min-w-0 shrink-0 items-center gap-2 text-[clamp(1.1rem,2.65vw,1.55rem)] font-semibold leading-none tracking-[-0.03em] text-hero-white drop-shadow-[0_2px_14px_rgba(19,20,19,0.45)] transition-opacity hover:opacity-90"
+          className="font-hero-logo relative z-10 inline-flex min-w-0 shrink-0 items-center justify-start gap-1 text-[clamp(1.1rem,2.65vw,1.55rem)] font-semibold leading-none tracking-[-0.03em] text-hero-white drop-shadow-[0_2px_14px_rgba(19,20,19,0.45)] transition-opacity hover:opacity-90"
           onClick={closeMegas}
         >
           <Image
@@ -82,11 +82,11 @@ export default function Navbar() {
             alt=""
             width={28}
             height={28}
-            className="h-[1.15em] w-[1.15em] shrink-0 object-contain opacity-[0.92]"
+            className="block h-[1em] w-[1em] shrink-0 self-center -scale-x-100 object-contain opacity-[0.92]"
             aria-hidden
             priority
           />
-          <span>programamos</span>
+          <span className="inline-flex items-center leading-none">programamos</span>
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">

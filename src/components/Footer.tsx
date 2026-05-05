@@ -50,11 +50,11 @@ export default function Footer() {
               >
                 <span className="relative block h-[4.5rem] w-[4.5rem] sm:h-20 sm:w-20">
                   <Image
-                    src="/111.png"
+                    src="/brain.png"
                     alt=""
                     fill
                     sizes="(max-width: 640px) 72px, 80px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                    className="-scale-x-100 object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                 </span>
               </Link>

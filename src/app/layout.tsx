@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Kalam, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -42,6 +42,9 @@ export const metadata: Metadata = {
     apple: "/brain.png",
     shortcut: "/brain.png",
   },
+};
+
+export const viewport: Viewport = {
   themeColor: "#131413",
 };
 

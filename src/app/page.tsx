@@ -5,6 +5,7 @@ import WhatsAppFab from "@/components/WhatsAppFab";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import OfferingsSection from "@/components/OfferingsSection";
+import VideosCarousel from "@/components/VideosCarousel";
 import WorkflowBoardSection from "@/components/WorkflowBoardSection";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <OfferingsSection />
         <WorkflowBoardSection />
+        <VideosCarousel />
         <BrandsMatte />
         <CtaSection />
       </main>
